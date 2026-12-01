@@ -1,0 +1,6 @@
+build/
+out/
+.amper/
+.kotlin/
+*.log
+.DS_Store
