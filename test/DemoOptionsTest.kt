@@ -68,6 +68,13 @@ class DemoOptionsTest {
     }
 
     @Test
+    fun comparisonCanBeDisabled() {
+        assertFalse(DemoOptions.parse(emptyArray()).noHuffman)
+        assertTrue(DemoOptions.parse(arrayOf("--no-huffman")).noHuffman)
+        assertTrue(DemoOptions.usageText().contains("--no-huffman"))
+    }
+
+    @Test
     fun invalidArgumentsAreRejected() {
         assertFailsWith<IllegalArgumentException> { DemoOptions.parse(arrayOf("--nope")) }
         assertFailsWith<IllegalArgumentException> { DemoOptions.parse(arrayOf("--length")) }
